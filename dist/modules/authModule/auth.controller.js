@@ -1,0 +1,27 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_services_1 = require("./auth.services");
+const meddileware_validation_1 = __importDefault(require("../../meddileware/meddileware.validation"));
+const auth_validation_1 = require("./auth.validation");
+const auth_meddileware_1 = require("../../meddileware/auth.meddileware");
+const multer_1 = require("../../utils/multer/multer");
+const chat_controller_1 = __importDefault(require("../chatModule/chat.controller"));
+const router = (0, express_1.Router)();
+router.use('/:id/chat', chat_controller_1.default);
+const authServices = new auth_services_1.AuthServices();
+router.post('/signup', (0, meddileware_validation_1.default)(auth_validation_1.signupSchema), authServices.signUp);
+router.post('/login', (0, meddileware_validation_1.default)(auth_validation_1.loginSchema), authServices.login);
+router.patch('/confirm-email', (0, meddileware_validation_1.default)(auth_validation_1.confirmEmailSchema), authServices.confirmEmail);
+router.patch('/resend-otp', (0, meddileware_validation_1.default)(auth_validation_1.resendOtpSchema), authServices.resendOtp);
+router.post('/refresh-token', authServices.refreshToken);
+router.patch('/forget-Password', authServices.forgetPassword);
+router.patch('/reset-forgetten-password', authServices.resetForgettenPassword);
+router.get('/me', auth_meddileware_1.auth, authServices.me);
+router.patch('/profile-image', auth_meddileware_1.auth, (0, multer_1.multerFile)({}).single('image'), authServices.profileImage);
+router.patch('/send-friend-request', auth_meddileware_1.auth, authServices.sendFriendRequset);
+router.patch('/accept-friend-request/:id', auth_meddileware_1.auth, authServices.acceptFriendReq);
+exports.default = router;

@@ -1,0 +1,73 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.UserModel = void 0;
+const mongoose_1 = require("mongoose");
+const userSchema = new mongoose_1.Schema({
+    firstName: {
+        type: String,
+        required: true
+    },
+    lastName: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true
+    },
+    password: {
+        type: String,
+        required: true
+    },
+    phone: {
+        type: String,
+        required: true
+    },
+    age: {
+        type: Number,
+        required: true
+    },
+    covarImage: [String],
+    profileImage: String,
+    folderId: String,
+    isVerified: {
+        type: Boolean,
+        default: false
+    },
+    chengedCradentialAt: Date,
+    emailotp: {
+        otp: String,
+        expiredAt: Date
+    },
+    passwordotp: {
+        otp: String,
+        expiredAt: Date
+    },
+    friends: {
+        type: [mongoose_1.Schema.Types.ObjectId],
+        default: [],
+        ref: 'users'
+    },
+}, {
+    timestamps: true
+});
+// userSchema.pre ('save', async function (this, next){       //document middleware
+//     console.log({ doc: this});
+//     console.log(this.isModified('password'));
+//     if (this.isModified('password')) {
+//         this.password = await hash(this.password) 
+//     }
+//     console.log('pre save user hook');
+// })
+// userSchema.post ('save' , function(this){                 //document middleware
+//     console.log('post save user hook');
+// })
+// userSchema.pre('updateOne',{document : true,query : false}, function (next){
+//     console.log(this);
+// })
+// userSchema.pre( ['findOne','find'] , function(next){
+//     this.setQuery({...this.getQuery() , firstName: 'tefa'})
+//     console.log(this.getQuery());
+//     next()
+// })
+exports.UserModel = mongoose_1.models.user || (0, mongoose_1.model)('users', userSchema);
